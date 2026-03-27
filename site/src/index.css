@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #2B140E;
+  --color-bg-secondary: #3B1F16;
+  --color-accent-choco: #6B3E26;
+  --color-accent-caramel: #D4A373;
+  --color-cta-green: #22C55E;
+  --color-cta-hover: #16A34A;
+  --color-text-main: #FFFFFF;
+  --color-text-sec: #E7E5E4;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-main);
+  background-image: radial-gradient(circle at 50% 0%, #3a1c14 0%, transparent 70%);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  20% { left: 100%; }
+  100% { left: 100%; }
+}
+
+.animate-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: rotate(30deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 10px)); }
+}
+
+.animate-slide {
+  animation: slide 20s linear infinite;
+}
+
+@keyframes custom-pulse {
+  0% { transform: scale(1); box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4); }
+  50% { transform: scale(1.03); box-shadow: 0 15px 35px rgba(34, 197, 94, 0.6); }
+  100% { transform: scale(1); box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4); }
+}
+.animate-custom-pulse {
+  animation: custom-pulse 2s infinite;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px rgba(34, 197, 94, 0.2); }
+  to { text-shadow: 0 0 20px rgba(34, 197, 94, 0.6); }
+}
+.animate-glow {
+  animation: glowText 2s infinite alternate;
+}
